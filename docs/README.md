@@ -12,6 +12,7 @@ upstream branches do not contain them.
 | `configs/audio/odm/` | ODM mixer/resourcemanager overrides for the four-speaker stereo path. |
 | `prebuilt-odm/lib64/libmiBrightness.so` | AOSPA-patched brightness library. **Copy it over `vendor/xiaomi/sheng/proprietary/odm/lib64/libmiBrightness.so` after running `extract-files.py`** — the stock one does not load on this build. It is not wired through `device.mk` because the vendor repo installs that path as a module. |
 | `sepolicy/vendor/displayfeature.te`, `hal_light_xiaomi.te` | SELinux domains for the two services above. |
+| `docs/local_manifests/` | The two local manifests needed to sync this tree: `01-sheng.xml` (uwuAOSP-TestDT forks, 5.15 kernel prebuilts, hardware/xiaomi) and `02-fix-tesseract.xml` (shallow tesseract, the upstream pack is corrupt). Copy both into `.repo/local_manifests/` before `repo sync`. |
 | `docs/` | Root causes (BUGS.md), device status (DEVICE.md), release notes (RELEASE.md). |
 | `tools/` | Build/flash/restore/upload helpers used during bring-up. They assume the workspace layout of `/home/tc191/Android` and the `uwuaosp/` source tree. |
 

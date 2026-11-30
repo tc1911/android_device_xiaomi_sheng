@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- upstream full-history pack is corrupt (56 unresolved deltas); fetch shallow instead -->
+  <remove-project name="platform_external_tesseract" />
+  <project path="external/tesseract"
+           name="platform_external_tesseract"
+           remote="uwuAOSP"
+           revision="refs/heads/uwu-16.2"
+           clone-depth="1" />
+</manifest>
