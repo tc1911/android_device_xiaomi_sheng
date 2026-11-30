@@ -13,7 +13,7 @@
 **根因**：Xiaomi displayfeature 显示特性栈从未启动。AOSPA 能正常唤醒，是因为它把 `vendor.xiaomi.hardware.displayfeature@1.0-service` 和 `/vendor/bin/displayfeature` 都跑起来了；我们缺 SELinux 域、缺 `libdisplayfeature.so` / `libdisplayfeatureservice.so` / `hw/vendor.xiaomi.hardware.displayfeature@1.0-impl.so` / `libgui.so`，两个服务一个都没起来。mi_display 的背光、dimming、`brightness_clone`、insert-black 撤销都走这套栈，所以内核日志全都正常但面板不出光。
 
 **修复清单**（全部在 build36）：
-- `hardware/qcom-caf/sm8550/display/sheng-stock/`：补 `lib64/libdisplayfeature.so`、`lib64/libdisplayfeatureservice.so`、`lib64/libgui.so`、`lib64/vendor.xiaomi.hardware.displayfeature@1.0-impl.so`（后者用 `cc_prebuilt_library_shared` + `stem` + `relative_install_path: "hw"` 装到 `/vendor/lib64/hw/`）。
+- `prebuilt-display/`（原 `hardware/qcom-caf/sm8550/display/sheng-stock/`，已移入本仓库）：补 `lib64/libdisplayfeature.so`、`lib64/libdisplayfeatureservice.so`、`lib64/libgui.so`、`lib64/vendor.xiaomi.hardware.displayfeature@1.0-impl.so`（后者用 `cc_prebuilt_library_shared` + `stem` + `relative_install_path: "hw"` 装到 `/vendor/lib64/hw/`）。
 - `device/xiaomi/sheng/sepolicy/vendor/`：`file_contexts` 加 `.../bin/displayfeature` → `vendor_displayfeature_exec`、`.../bin/hw/vendor.xiaomi.hardware.displayfeature@1.0-service` → `vendor_hal_displayfeature_xiaomi_default_exec`；`hwservice_contexts` 加 `IDisplayFeature` → `vendor_hal_displayfeature_xiaomi_hwservice`；新建 `displayfeature.te`（两个 domain，先 `permissive`）。
 - `device/xiaomi/sm8550-common/configs/properties/vendor.prop`：`vendor.display.enable_display_extensions=1`。
 - 坑：vendor 策略里不能引用平台私有属性（`hal_light_client` / `hal_graphics_composer_client` / `hal_*_hwservice` 的 `find` 都命中 neverallow），域 permissive 时这些 allow 本来也不需要，直接删。
