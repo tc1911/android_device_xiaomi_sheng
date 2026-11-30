@@ -16,6 +16,18 @@ upstream branches do not contain them.
 | `docs/` | Root causes (BUGS.md), device status (DEVICE.md), release notes (RELEASE.md). |
 | `tools/` | Build/flash/restore/upload helpers used during bring-up. They assume the workspace layout of `/home/tc191/Android` and the `uwuaosp/` source tree. |
 
+## Syncing to this branch
+
+`docs/local_manifests/01-sheng.xml` points at `uwuAOSP-TestDT` (the upstream
+tree, without these fixes). After the first `repo sync`, switch the device
+project to this branch:
+
+```bash
+git -C device/xiaomi/sheng remote add tc1911 git@github.com:tc1911/android_device_xiaomi_sheng.git
+git -C device/xiaomi/sheng fetch tc1911 uwu-17.0
+git -C device/xiaomi/sheng checkout -B uwu-17.0-local FETCH_HEAD
+```
+
 ## Known state
 
 - 5.15 kernel build is usable; OTA release `v17.0-20261201` was published and validated (sha256 `b162e65f...`).
