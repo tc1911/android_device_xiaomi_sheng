@@ -20,3 +20,13 @@
 ## Device Picture
 
 ![pad6sp](https://i02.appmifile.com/966_operator_sg/17/02/2024/d93754f43f5152e5d94407606f78d8ba.png)
+
+## Bring-up status (uwuAOSP 17.0, 2026-12-01)
+
+Display, four-speaker stereo audio, keyboard/touchpad, Wi-Fi, Bluetooth and
+charging work on the 5.15 stock kernel. Remaining issues and full root-cause
+notes are in [`docs/BUGS.md`](docs/BUGS.md); the build layout of the local
+changes is described in [`docs/README.md`](docs/README.md).
+
+Published OTA: <https://github.com/tc1911/android_device_xiaomi_sheng/releases/tag/v17.0-20261201>.
+The 6.18 kernel branch is abandoned (early kernel reset, no logs).
