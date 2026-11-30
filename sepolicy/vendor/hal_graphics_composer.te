@@ -3,3 +3,7 @@ allow hal_graphics_composer vendor_hal_citsensorservice_xiaomi_hwservice:hwservi
 allow hal_graphics_composer_default vendor_hal_citsensorservice_xiaomi_default:binder call;
 allow hal_graphics_composer_default vendor_hal_citsensorservice_xiaomi_default:binder { call transfer };
 allow hal_graphics_composer_default vendor_hal_citsensorservice_xiaomi_default:fd *;
+
+# Stock composer writes the Xiaomi display-feature sysfs nodes (brightness_clone etc.)
+allow hal_graphics_composer_default vendor_sysfs_displayfeature:dir r_dir_perms;
+allow hal_graphics_composer_default vendor_sysfs_displayfeature:file rw_file_perms;

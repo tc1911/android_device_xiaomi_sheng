@@ -5,3 +5,5 @@ vendor.xiaomi.sensor.communicate::ISensorCommunicate  u:object_r:vendor_hal_sens
 vendor.xiaomi.hw.touchfeature::ITouchFeature u:object_r:vendor_touchfeature_hwservice:s0
 com.fingerprints.extension::IFingerprintNavigation u:object_r:hal_fingerprint_hwservice:s0
 com.fingerprints.extension::IFingerprintSensorTest u:object_r:hal_fingerprint_hwservice:s0
+
+vendor.xiaomi.hardware.displayfeature@1.0::IDisplayFeature u:object_r:vendor_hal_displayfeature_xiaomi_hwservice:s0

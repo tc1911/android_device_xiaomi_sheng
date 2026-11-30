@@ -1,0 +1,47 @@
+# Xiaomi displayfeature stack: /vendor/bin/hw/vendor.xiaomi.hardware.displayfeature@1.0-service
+# and /vendor/bin/displayfeature. Both are stock binaries that drive panel features
+# (brightness, dimming, AOD) through the /sys/class/mi_display nodes.
+#
+# Both domains are permissive while the stack is brought up, so a missing allow only
+# logs a denial instead of failing the call.
+
+type vendor_hal_displayfeature_xiaomi_default, domain;
+typeattribute vendor_hal_displayfeature_xiaomi_default halserverdomain;
+typeattribute vendor_hal_displayfeature_xiaomi_default halclientdomain;
+type vendor_hal_displayfeature_xiaomi_default_exec, exec_type, vendor_file_type, file_type;
+type vendor_hal_displayfeature_xiaomi_hwservice, hwservice_manager_type, protected_hwservice;
+
+init_daemon_domain(vendor_hal_displayfeature_xiaomi_default)
+hwbinder_use(vendor_hal_displayfeature_xiaomi_default)
+binder_use(vendor_hal_displayfeature_xiaomi_default)
+vndbinder_use(vendor_hal_displayfeature_xiaomi_default)
+add_hwservice(vendor_hal_displayfeature_xiaomi_default, vendor_hal_displayfeature_xiaomi_hwservice)
+
+allow vendor_hal_displayfeature_xiaomi_default vendor_sysfs_displayfeature:dir r_dir_perms;
+allow vendor_hal_displayfeature_xiaomi_default vendor_sysfs_displayfeature:file rw_file_perms;
+allow vendor_hal_displayfeature_xiaomi_default vendor_sysfs_graphics:dir r_dir_perms;
+allow vendor_hal_displayfeature_xiaomi_default vendor_sysfs_graphics:file rw_file_perms;
+allow vendor_hal_displayfeature_xiaomi_default self:global_capability_class_set sys_nice;
+
+type vendor_displayfeature, domain;
+typeattribute vendor_displayfeature halclientdomain;
+type vendor_displayfeature_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_displayfeature)
+hwbinder_use(vendor_displayfeature)
+binder_use(vendor_displayfeature)
+vndbinder_use(vendor_displayfeature)
+
+allow vendor_displayfeature vendor_sysfs_displayfeature:dir r_dir_perms;
+allow vendor_displayfeature vendor_sysfs_displayfeature:file rw_file_perms;
+allow vendor_displayfeature vendor_hal_displayfeature_xiaomi_hwservice:hwservice_manager find;
+allow vendor_displayfeature self:global_capability_class_set sys_nice;
+
+# The HIDL interface is consumed by the compositor and the framework.
+allow hal_graphics_composer_default vendor_hal_displayfeature_xiaomi_hwservice:hwservice_manager find;
+allow surfaceflinger vendor_hal_displayfeature_xiaomi_hwservice:hwservice_manager find;
+allow system_server vendor_hal_displayfeature_xiaomi_hwservice:hwservice_manager find;
+allow system_app vendor_hal_displayfeature_xiaomi_hwservice:hwservice_manager find;
+
+permissive vendor_hal_displayfeature_xiaomi_default;
+permissive vendor_displayfeature;

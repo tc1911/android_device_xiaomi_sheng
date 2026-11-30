@@ -11,3 +11,13 @@
 /(vendor|system/vendor|odm|vendor/odm)/bin/hw/vendor.xiaomi.sensor.citsensorservice@1.1-service u:object_r:vendor_hal_citsensorservice_xiaomi_default_exec:s0
 /(vendor|system/vendor|odm|vendor/odm)/bin/hw/vendor.xiaomi.sensor.citsensorservice@2.0-service u:object_r:vendor_hal_citsensorservice_xiaomi_default_exec:s0
 /(vendor|system/vendor|odm|vendor/odm)/bin/hw/vendor.xiaomi.sensor.communicate@1.0-service u:object_r:vendor_hal_sensorcommunicate_default_exec:s0
+
+# Lights HAL (stock Xiaomi binary)
+/(vendor|system/vendor|odm|vendor/odm)/bin/hw/android\.hardware\.light-service\.xiaomi u:object_r:hal_light_default_exec:s0
+
+# Xiaomi displayfeature stack
+/(vendor|system/vendor|odm|vendor/odm)/bin/displayfeature u:object_r:vendor_displayfeature_exec:s0
+/(vendor|system/vendor|odm|vendor/odm)/bin/hw/vendor\.xiaomi\.hardware\.displayfeature@1\.0-service u:object_r:vendor_hal_displayfeature_xiaomi_default_exec:s0
+
+# AGM IPC service (audio HAL client)
+/(vendor|system/vendor|odm|vendor/odm)/bin/hw/vendor\.qti\.hardware\.AGMIPC@1\.0-service u:object_r:hal_audio_default_exec:s0

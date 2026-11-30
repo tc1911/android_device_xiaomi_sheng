@@ -25,7 +25,9 @@ public class KeyboardUtils {
         if (mInputManager == null) {
             mInputManager = (InputManager) context.getSystemService(Context.INPUT_SERVICE);
         }
-        setKeyboardEnabled(false);
+        // The stock keyboard cover works out of the box; disabling it here left the
+        // KEYBOARD node closed at the EventHub level and killed every key.
+        setKeyboardEnabled(true);
     }
 
     public static void setKeyboardEnabled(boolean enabled) {
@@ -46,6 +48,7 @@ public class KeyboardUtils {
 
     private static boolean isDeviceXiaomiKeyboard(int id) {
         InputDevice inputDevice = mInputManager.getInputDevice(id);
+        if (inputDevice == null) return false;
         return inputDevice.getVendorId() == kbVendorId && inputDevice.getProductId() == kbProductId;
     }
 }

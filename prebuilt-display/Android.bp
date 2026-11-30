@@ -1,0 +1,309 @@
+// Stock Sheng display stack, extracted from the OS3.0.303.0.WNXMIXM vendor image.
+// The source-built composer/SDM does not match the stock display extension ABI,
+// so the whole stack (composer-service + SDM libs) is taken from stock and
+// preferred over the same-named modules in hardware/qcom-caf/sm8550/display.
+
+cc_prebuilt_binary {
+    name: "vendor.qti.hardware.display.composer-service",
+    owner: "xiaomi",
+    vendor: true,
+    prefer: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    relative_install_path: "hw",
+    strip: {
+        none: true,
+    },
+    srcs: ["bin/hw/vendor.qti.hardware.display.composer-service"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libsdmcore",
+    owner: "xiaomi",
+    vendor: true,
+    prefer: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    srcs: ["lib64/libsdmcore.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libsdmdal",
+    owner: "xiaomi",
+    vendor: true,
+    prefer: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    srcs: ["lib64/libsdmdal.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libsdmutils",
+    owner: "xiaomi",
+    vendor: true,
+    prefer: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    srcs: ["lib64/libsdmutils.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libqservice",
+    owner: "xiaomi",
+    vendor: true,
+    prefer: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    srcs: ["lib64/libqservice.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libdisplaydebug",
+    owner: "xiaomi",
+    vendor: true,
+    prefer: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    srcs: ["lib64/libdisplaydebug.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libgpu_tonemapper",
+    owner: "xiaomi",
+    vendor: true,
+    prefer: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    srcs: ["lib64/libgpu_tonemapper.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libhistogram",
+    owner: "xiaomi",
+    vendor: true,
+    prefer: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    srcs: ["lib64/libhistogram.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libdisplayconfig.qti",
+    owner: "xiaomi",
+    vendor: true,
+    prefer: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    srcs: ["lib64/libdisplayconfig.qti.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libgralloc.qti",
+    owner: "xiaomi",
+    vendor: true,
+    prefer: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    srcs: ["lib64/libgralloc.qti.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libgrallocutils",
+    owner: "xiaomi",
+    vendor: true,
+    prefer: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    srcs: ["lib64/libgrallocutils.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libdrmutils",
+    owner: "xiaomi",
+    vendor: true,
+    prefer: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    srcs: ["lib64/libdrmutils.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libsdedrm",
+    owner: "xiaomi",
+    vendor: true,
+    prefer: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    srcs: ["lib64/libsdedrm.so"],
+}
+
+prebuilt_etc {
+    name: "vendor.qti.hardware.display.composer-service-rc",
+    owner: "xiaomi",
+    vendor: true,
+    src: "vendor.qti.hardware.display.composer-service.rc",
+    filename: "vendor.qti.hardware.display.composer-service.rc",
+    sub_dir: "init",
+}
+
+prebuilt_etc {
+    name: "vendor.qti.hardware.display.composer-service-vintf",
+    owner: "xiaomi",
+    vendor: true,
+    src: "vendor.qti.hardware.display.composer-service.xml",
+    filename: "vendor.qti.hardware.display.composer-service.xml",
+    sub_dir: "vintf/manifest",
+}
+
+cc_prebuilt_library_shared {
+    name: "displayfeature.default",
+    owner: "xiaomi",
+    soc_specific: true,
+    prefer: true,
+    compile_multilib: "64",
+    relative_install_path: "hw",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    srcs: ["lib64/hw/displayfeature.default.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libstagefright-foundation-v33-vendor",
+    owner: "xiaomi",
+    vendor: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    srcs: ["lib64/libstagefright_foundation-v33.so"],
+}
+
+// Lights HAL + Xiaomi displayfeature stack (stock, matching AOSPA's known-good config)
+cc_prebuilt_binary {
+    name: "android.hardware.light-service.xiaomi",
+    owner: "xiaomi",
+    vendor: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    relative_install_path: "hw",
+    strip: {
+        none: true,
+    },
+    srcs: ["bin/hw/android.hardware.light-service.xiaomi"],
+}
+
+cc_prebuilt_binary {
+    name: "vendor.xiaomi.hardware.displayfeature@1.0-service",
+    owner: "xiaomi",
+    vendor: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    relative_install_path: "hw",
+    strip: {
+        none: true,
+    },
+    srcs: ["bin/hw/vendor.xiaomi.hardware.displayfeature@1.0-service"],
+}
+
+cc_prebuilt_binary {
+    name: "xiaomi-displayfeature-helper",
+    owner: "xiaomi",
+    vendor: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    stem: "displayfeature",
+    strip: {
+        none: true,
+    },
+    srcs: ["bin/displayfeature"],
+}
+
+prebuilt_etc {
+    name: "light-service-xiaomi-rc",
+    owner: "xiaomi",
+    vendor: true,
+    src: "etc/init/android.hardware.light-service.xiaomi.rc",
+    filename: "android.hardware.light-service.xiaomi.rc",
+    sub_dir: "init",
+}
+
+prebuilt_etc {
+    name: "light-service-xiaomi-vintf",
+    owner: "xiaomi",
+    vendor: true,
+    src: "etc/vintf/manifest/android.hardware.light-service.xiaomi.xml",
+    filename: "android.hardware.light-service.xiaomi.xml",
+    sub_dir: "vintf/manifest",
+}
+
+prebuilt_etc {
+    name: "displayfeature-service-rc",
+    owner: "xiaomi",
+    vendor: true,
+    src: "etc/init/vendor.xiaomi.hardware.displayfeature@1.0-service.rc",
+    filename: "vendor.xiaomi.hardware.displayfeature@1.0-service.rc",
+    sub_dir: "init",
+}
+
+prebuilt_etc {
+    name: "displayfeature-service-vintf",
+    owner: "xiaomi",
+    vendor: true,
+    src: "etc/vintf/manifest/vendor.xiaomi.hardware.displayfeature@1.0-service.xml",
+    filename: "vendor.xiaomi.hardware.displayfeature@1.0-service.xml",
+    sub_dir: "vintf/manifest",
+}
+
+// Passthrough impl for vendor.xiaomi.hardware.displayfeature@1.0-service (stock binary)
+cc_prebuilt_library_shared {
+    name: "displayfeature-hidl-impl",
+    owner: "xiaomi",
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "hw",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    stem: "vendor.xiaomi.hardware.displayfeature@1.0-impl",
+    srcs: ["lib64/vendor.xiaomi.hardware.displayfeature@1.0-impl.so"],
+}
